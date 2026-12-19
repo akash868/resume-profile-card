@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f7">
+  <title>Alex Morgan — Profile</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f4f5f7;
+      --card: #fff;
+      --ink: #191c22;
+      --muted: #747b88;
+      --line: #e8eaf0;
+      --accent: #635bff;
+      --accent-soft: #f0efff;
+      --shadow: 0 24px 70px rgba(27, 31, 45, .09);
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --page: #111318;
+      --card: #1b1e26;
+      --ink: #f3f4f8;
+      --muted: #a4a9b6;
+      --line: #30343f;
+      --accent: #a49fff;
+      --accent-soft: #2b2949;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .28);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 32px 20px;
+      background: var(--page);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background-color .25s ease, color .25s ease;
+    }
+
+    .profile-card {
+      width: min(100%, 760px);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      transition: background-color .25s ease, border-color .25s ease;
+    }
+    .profile-card[data-style="friendly"] { --accent: #168773; --accent-soft: #e9f7f3; }
+    .profile-card[data-style="creative"] { --accent: #c13d83; --accent-soft: #fff0f7; }
+    [data-theme="dark"] .profile-card[data-style="friendly"] { --accent: #72d9c2; --accent-soft: #193b35; }
+    [data-theme="dark"] .profile-card[data-style="creative"] { --accent: #f08cba; --accent-soft: #402539; }
+
+    .card-top {
+      display: flex;
+      justify-content: flex-end;
+      padding: 20px 20px 0;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 42px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--ink);
+      font: inherit;
+      font-size: .85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .theme-toggle:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .theme-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .theme-toggle svg { width: 17px; height: 17px; }
+
+    .profile-content { padding: 25px 36px 36px; text-align: center; }
+    .avatar {
+      width: 104px;
+      height: 104px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #d8d5ff, #aaa5ff 55%, #8078ee);
+      color: #302b70;
+      font-size: 2rem;
+      font-weight: 750;
+      letter-spacing: -.06em;
+      box-shadow: 0 0 0 7px var(--accent-soft);
+    }
+    [data-theme="dark"] .avatar { color: #252044; }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: .73rem;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 0; font-size: clamp(1.8rem, 7vw, 2.2rem); letter-spacing: -.055em; line-height: 1.1; }
+    .role { margin: 10px 0 0; color: var(--muted); font-size: 1rem; }
+    .divider { height: 1px; margin: 28px 0 23px; background: var(--line); }
+    .skills-label {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .skills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .skill {
+      padding: 9px 14px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: .88rem;
+      font-weight: 650;
+    }
+    .copy-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 46px;
+      margin-top: 25px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font: inherit;
+      font-size: .9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: filter .2s ease, transform .2s ease;
+    }
+    .copy-button:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .copy-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .copy-button svg { width: 17px; height: 17px; }
+    .copy-status { min-height: 1.2em; margin: 9px 0 0; color: var(--muted); font-size: .82rem; }
+    .hint { margin: 25px 0 0; color: var(--muted); font-size: .83rem; line-height: 1.6; }
+
+    .resume-builder { padding: 28px 36px 34px; border-top: 1px solid var(--line); text-align: left; }
+    .builder-heading { margin: 0 0 7px; font-size: 1.2rem; letter-spacing: -.03em; }
+    .builder-description { margin: 0 0 18px; color: var(--muted); font-size: .9rem; line-height: 1.55; }
+    .file-input { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+    .upload-label {
+      display: flex;
+      min-height: 112px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 18px;
+      border: 1px dashed var(--accent);
+      border-radius: 16px;
+      background: var(--accent-soft);
+      color: var(--ink);
+      text-align: center;
+      cursor: pointer;
+    }
+    .upload-label strong { font-size: .95rem; }
+    .upload-label span { color: var(--muted); font-size: .8rem; }
+    .file-input:focus-visible + .upload-label { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .upload-status { min-height: 1.3em; margin: 11px 0 0; color: var(--muted); font-size: .85rem; }
+    .resume-results { margin-top: 22px; }
+    .results-title { margin: 0 0 7px; font-size: 1rem; }
+    .results-note { margin: 0 0 17px; color: var(--muted); font-size: .84rem; line-height: 1.5; }
+    .profile-form { display: grid; gap: 14px; }
+    .form-field { display: grid; gap: 7px; }
+    .form-field label { font-size: .86rem; font-weight: 650; }
+    .form-label { font-size: .86rem; font-weight: 650; }
+    .form-field input, .form-field select, .form-field textarea {
+      width: 100%;
+      padding: 10px 11px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--card);
+      color: var(--ink);
+      font: inherit;
+      font-size: .86rem;
+    }
+    .form-field textarea { min-height: 82px; resize: vertical; }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .field-hint { color: var(--muted); font-size: .78rem; line-height: 1.4; }
+    .skills-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    .resume-question { padding: 12px 13px; border-radius: 11px; background: var(--accent-soft); color: var(--ink); font-size: .84rem; line-height: 1.5; }
+    .create-profile-button { margin-top: 4px; }
+    .resume-error { color: #bd3342; }
+
+    @media (max-width: 480px) {
+      body { padding: 18px 14px; }
+      .profile-card { border-radius: 20px; }
+      .card-top { padding: 15px 15px 0; }
+      .profile-content { padding: 24px 22px 30px; }
+      .resume-builder { padding: 24px 20px 28px; }
+      .skills-fields { grid-template-columns: 1fr; }
+      .avatar { width: 92px; height: 92px; margin-bottom: 20px; font-size: 1.8rem; }
+      .divider { margin: 24px 0 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="profile-card" data-style="professional" aria-labelledby="profile-name">
+    <div class="card-top">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z" />
+        </svg>
+        <span id="theme-label">Dark mode</span>
+      </button>
+    </div>
+    <section class="profile-content">
+      <div class="avatar" aria-hidden="true">AM</div>
+      <p class="eyebrow">Personal profile</p>
+      <h1 id="profile-name">Alex Morgan</h1>
+      <p class="role">Product Designer &amp; Frontend Developer</p>
+      <div class="divider" role="presentation"></div>
+      <p class="skills-label">Technical skills</p>
+      <div class="skills" id="profile-skills" aria-label="Technical skills">
+        <span class="skill">JavaScript</span>
+        <span class="skill">React</span>
+        <span class="skill">UI Design</span>
+      </div>
+      <button class="copy-button" id="copy-profile" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>
+        </svg>
+        Copy profile
+      </button>
+      <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+      <p class="hint" id="profile-note">A short introduction can go here. Upload a resume below to draft a profile from its contents.</p>
+    </section>
+    <section class="resume-builder" aria-labelledby="builder-heading">
+      <h2 class="builder-heading" id="builder-heading">Build a profile from your resume</h2>
+      <p class="builder-description">Choose a TXT, PDF, or DOCX resume. The file is read in this browser and is not uploaded to a server. PDF and DOCX parsing needs an internet connection to load its reader.</p>
+      <input class="file-input" id="resume-file" type="file" accept=".txt,.pdf,.docx,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+      <label class="upload-label" for="resume-file">
+        <strong>Choose a resume file</strong>
+        <span>TXT, PDF, or DOCX · up to 10 MB</span>
+      </label>
+      <p class="upload-status" id="upload-status" role="status" aria-live="polite">Upload a resume to suggest details, or fill in the form yourself.</p>
+      <div class="resume-results">
+        <h3 class="results-title">Review your profile details</h3>
+        <p class="results-note">Resume extraction is a draft. Check every field, add what matters, and choose how you want the profile to sound.</p>
+        <form class="profile-form" id="profile-form">
+          <div class="form-field">
+            <label for="form-name">Your name</label>
+            <input id="form-name" name="name" value="Alex Morgan" required>
+          </div>
+          <div class="form-field">
+            <label for="form-role">Professional role</label>
+            <input id="form-role" name="role" value="Product Designer &amp; Frontend Developer" required>
+          </div>
+          <div class="form-field">
+            <span class="form-label">Three technical skills</span>
+            <div class="skills-fields">
+              <input id="form-skill-1" aria-label="Technical skill one" value="JavaScript" required>
+              <input id="form-skill-2" aria-label="Technical skill two" value="React" required>
+              <input id="form-skill-3" aria-label="Technical skill three" value="UI Design" required>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="form-highlight" id="highlight-label">What achievement or project should your profile highlight?</label>
+            <textarea id="form-highlight" placeholder="For example, a project you led or a result you delivered"></textarea>
+            <span class="field-hint" id="resume-question">Use a concrete result, project, or contribution that feels important to you.</span>
+          </div>
+          <div class="form-field">
+            <label for="form-tone">Profile tone</label>
+            <select id="form-tone">
+              <option value="professional">Professional</option>
+              <option value="friendly">Friendly and approachable</option>
+              <option value="creative">Creative and bold</option>
+            </select>
+          </div>
+          <button class="copy-button create-profile-button" type="submit">Create my profile</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const toggle = document.getElementById('theme-toggle');
+    const label = document.getElementById('theme-label');
+    const icon = document.getElementById('theme-icon');
+    const copyButton = document.getElementById('copy-profile');
+    const copyStatus = document.getElementById('copy-status');
+    const resumeFile = document.getElementById('resume-file');
+    const uploadStatus = document.getElementById('upload-status');
+    const profileForm = document.getElementById('profile-form');
+
+    function setTheme(theme) {
+      const isDark = theme === 'dark';
+      root.dataset.theme = isDark ? 'dark' : 'light';
+      toggle.setAttribute('aria-pressed', String(isDark));
+      toggle.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} mode`);
+      label.textContent = isDark ? 'Light mode' : 'Dark mode';
+      icon.innerHTML = isDark
+        ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>'
+        : '<path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"/>';
+      try { localStorage.setItem('profile-card-theme', isDark ? 'dark' : 'light'); } catch (_) {}
+    }
+
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem('profile-card-theme'); } catch (_) {}
+    setTheme(savedTheme === 'dark' ? 'dark' : 'light');
+    toggle.addEventListener('click', () => {
+      setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+    });
+
+    copyButton.addEventListener('click', async () => {
+      const profile = [
+        document.getElementById('profile-name').textContent,
+        document.querySelector('.role').textContent,
+        `Technical skills: ${Array.from(document.querySelectorAll('.skill'), skill => skill.textContent).join(', ')}`,
+        document.getElementById('profile-note').textContent
+      ].join('\n');
+      try {
+        await navigator.clipboard.writeText(profile);
+        copyStatus.textContent = 'Profile copied to clipboard.';
+      } catch (_) {
+        const field = document.createElement('textarea');
+        field.value = profile;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        const copied = document.execCommand('copy');
+        field.remove();
+        copyStatus.textContent = copied ? 'Profile copied to clipboard.' : 'Copy was unavailable in this browser.';
+      }
+    });
+
+    function loadScript(url, globalName) {
+      if (window[globalName]) return Promise.resolve(window[globalName]);
+      return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = url;
+        script.onload = () => window[globalName] ? resolve(window[globalName]) : reject(new Error('Reader could not be loaded.'));
+        script.onerror = () => reject(new Error('Could not load the document reader. Check your internet connection.'));
+        document.head.appendChild(script);
+      });
+    }
+
+    async function extractResume(file) {
+      const extension = file.name.split('.').pop().toLowerCase();
+      if (extension === 'txt') return file.text();
+      if (extension === 'pdf') {
+        const pdfjs = await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js', 'pdfjsLib');
+        pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
+        const pages = [];
+        for (let pageNo = 1; pageNo <= pdf.numPages; pageNo++) {
+          const page = await pdf.getPage(pageNo);
+          const content = await page.getTextContent();
+          pages.push(content.items.map(item => item.str).join(' '));
+        }
+        return pages.join('\n');
+      }
+      if (extension === 'docx') {
+        const JSZip = await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js', 'JSZip');
+        const zip = await JSZip.loadAsync(file);
+        const documentXml = await zip.file('word/document.xml').async('string');
+        const xml = new DOMParser().parseFromString(documentXml, 'application/xml');
+        return Array.from(xml.getElementsByTagName('w:p'), paragraph =>
+          Array.from(paragraph.getElementsByTagName('w:t'), text => text.textContent).join('')
+        ).join('\n');
+      }
+      throw new Error('Choose a TXT, PDF, or DOCX file.');
+    }
+
+    function getResumeProfile(text) {
+      const lines = text.split(/[\r\n]+/).map(line => line.trim()).filter(Boolean);
+      const nameLine = lines.slice(0, 12).find(line =>
+        line.length <= 60 && line.split(/\s+/).length >= 2 && line.split(/\s+/).length <= 5 &&
+        !/[@\d]|resume|curriculum|https?:|linkedin|github|phone|email/i.test(line)
+      );
+      const nameMatch = text.match(/(?:name)\s*[:\-]\s*([\p{L}][\p{L}'-]+(?:\s+[\p{L}][\p{L}'-]+){1,3})/iu);
+      const skillsCatalog = ['JavaScript', 'TypeScript', 'Python', 'Java', 'C#', 'C++', 'React', 'Node.js', 'SQL', 'PostgreSQL', 'AWS', 'Azure', 'Docker', 'Kubernetes', 'Figma', 'HTML', 'CSS', 'Git', 'Machine Learning', 'Excel'];
+      const normalizedText = text.toLowerCase();
+      const skills = skillsCatalog.filter(skill => normalizedText.includes(skill.toLowerCase()) && !(skill === 'Java' && normalizedText.includes('javascript'))).slice(0, 3);
+      const rolePatterns = [
+        /(?:senior\s+)?software engineer/i, /frontend developer/i, /front[- ]end developer/i,
+        /backend developer/i, /back[- ]end developer/i, /full[- ]stack developer/i,
+        /product designer/i, /UX(?:\/UI)? designer/i, /data analyst/i, /data scientist/i,
+        /project manager/i, /product manager/i, /marketing manager/i, /graphic designer/i
+      ];
+      const roleMatch = rolePatterns.map(pattern => text.match(pattern)).find(Boolean);
+      const projectMatch = text.match(/(?:projects?|selected work|portfolio)\s*[:\-]?\s*([A-Z][^\n.]{2,55})/i);
+      return {
+        name: nameMatch?.[1] || nameLine || 'Your Name',
+        role: roleMatch ? roleMatch[0].replace(/\b\w/g, char => char.toUpperCase()) : 'Professional Role',
+        skills: skills.length ? skills : ['Add skill 1', 'Add skill 2', 'Add skill 3'],
+        project: projectMatch?.[1]?.trim()
+      };
+    }
+
+    resumeFile.addEventListener('change', async () => {
+      const file = resumeFile.files?.[0];
+      if (!file) return;
+      if (file.size > 10 * 1024 * 1024) {
+        uploadStatus.textContent = 'This file is larger than 10 MB. Choose a smaller resume.';
+        uploadStatus.classList.add('resume-error');
+        return;
+      }
+      uploadStatus.classList.remove('resume-error');
+      uploadStatus.textContent = 'Reading your resume...';
+      try {
+        const text = await extractResume(file);
+        if (!text.trim()) throw new Error('No selectable text was found. Scanned PDFs need OCR; try a text-based PDF or DOCX.');
+        const profile = getResumeProfile(text);
+        document.getElementById('form-name').value = profile.name;
+        document.getElementById('form-role').value = profile.role;
+        profile.skills.forEach((skill, index) => { document.getElementById(`form-skill-${index + 1}`).value = skill; });
+        document.getElementById('form-highlight').value = '';
+        document.getElementById('resume-question').textContent = profile.project
+          ? `Your resume mentions ${profile.project}. What did you contribute, and what result are you proud of?`
+          : `Your resume suggests a ${profile.role} profile. Which achievement or project best shows the value you bring?`;
+        uploadStatus.textContent = `Resume read: ${file.name}. Suggested details are in the form; review and edit them before creating the profile.`;
+      } catch (error) {
+        uploadStatus.textContent = error.message || 'Could not read this file. Try another resume format.';
+        uploadStatus.classList.add('resume-error');
+      }
+    });
+
+    profileForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const name = document.getElementById('form-name').value.trim();
+      const role = document.getElementById('form-role').value.trim();
+      const skills = [1, 2, 3].map(index => document.getElementById(`form-skill-${index}`).value.trim());
+      if (!name || !role || skills.some(skill => !skill)) return;
+      const highlight = document.getElementById('form-highlight').value.trim();
+      const tone = document.getElementById('form-tone').value;
+      const skillList = `${skills[0]}, ${skills[1]}, and ${skills[2]}`;
+      let introduction;
+      if (tone === 'friendly') {
+        introduction = `Hi, I'm ${name}, a ${role.toLowerCase()} who enjoys working with ${skillList}.${highlight ? ` One highlight I'm proud of: ${highlight}` : ''}`;
+      } else if (tone === 'creative') {
+        introduction = `${role} turning ideas into outcomes. My toolkit includes ${skillList}.${highlight ? ` A project I'm proud of: ${highlight}` : ''}`;
+      } else {
+        introduction = `${role} with strengths in ${skillList}.${highlight ? ` Recognized for ${highlight}` : ''}`;
+      }
+      document.getElementById('profile-name').textContent = name;
+      document.querySelector('.role').textContent = role;
+      document.querySelector('.avatar').textContent = name.split(/\s+/).slice(0, 2).map(part => part[0]).join('').toUpperCase();
+      const skillsElement = document.getElementById('profile-skills');
+      skillsElement.replaceChildren(...skills.map(skill => {
+        const badge = document.createElement('span');
+        badge.className = 'skill';
+        badge.textContent = skill;
+        return badge;
+      }));
+      document.getElementById('profile-note').textContent = introduction;
+      document.querySelector('.profile-card').dataset.style = tone;
+      uploadStatus.textContent = 'Profile updated. You can edit the form and create another version anytime.';
+    });
+  </script>
+</body>
+</html>
